@@ -1,36 +1,36 @@
-# Benchmark results (same-laptop, 2026-12-07 12:08 PM)
-Server: http://127.0.0.1:8099, 50 messages per test, times in ms
+# Benchmark results (Home Wi-Fi, 1 m from router, 2026-12-07 11:49 PM)
+Server: http://192.168.1.4:8080, 50 messages per test, times in ms
 
 ## 1. Latency (100-byte messages, JSON, 2 clients)
 | label | protocol | size_bytes | clients | n | avg | median | p95 |
 |---|---|---|---|---|---|---|---|
-| same-laptop | json | 100 | 2 | 50 | 1.28 | 1.25 | 2.16 |
+| Home Wi-Fi, 1 m from router | json | 100 | 2 | 50 | 31.75 | 8.49 | 112.79 |
 
 ## 2. JSON vs TLMP
 | protocol | body | wire_bytes_per_msg | n | avg | median | p95 |
 |---|---|---|---|---|---|---|
-| json | 20 chars plain | 92.0 | 50 | 1.09 | 1.09 | 1.22 |
-| tlmp | 20 chars plain | 87.6 | 50 | 1.02 | 0.99 | 1.2 |
-| json | 1000 chars plain | 1094.0 | 50 | 1.13 | 1.1 | 1.54 |
-| tlmp | 1000 chars plain | 1091.0 | 50 | 0.97 | 0.92 | 1.22 |
-| json | 10000 chars plain | 10095.0 | 50 | 0.96 | 1.0 | 1.19 |
-| tlmp | 10000 chars plain | 10093.0 | 50 | 1.07 | 0.98 | 1.16 |
-| json | 1000 chars special | 1552.9 | 50 | 0.94 | 0.93 | 1.1 |
-| tlmp | 1000 chars special | 1369.0 | 50 | 0.91 | 0.84 | 1.13 |
+| json | 20 chars plain | 92.0 | 50 | 8.52 | 7.46 | 10.12 |
+| tlmp | 20 chars plain | 87.6 | 50 | 26.35 | 10.13 | 109.57 |
+| json | 1000 chars plain | 1094.7 | 50 | 7.59 | 7.24 | 9.23 |
+| tlmp | 1000 chars plain | 1091.6 | 50 | 8.29 | 7.91 | 11.46 |
+| json | 10000 chars plain | 10095.0 | 50 | 14.46 | 12.08 | 25.47 |
+| tlmp | 10000 chars plain | 10093.6 | 50 | 11.73 | 10.75 | 14.28 |
+| json | 1000 chars special | 1552.9 | 50 | 8.76 | 7.71 | 14.43 |
+| tlmp | 1000 chars special | 1369.0 | 50 | 8.53 | 7.71 | 10.75 |
 
 ## 3. Scalability (each client sends to the next one)
 | clients | messages | throughput_msg_s | n | avg | median | p95 |
 |---|---|---|---|---|---|---|
-| 2 | 20 | 91.4 | 20 | 0.91 | 0.96 | 1.5 |
-| 5 | 50 | 217.5 | 50 | 1.78 | 1.67 | 2.92 |
-| 10 | 100 | 433.7 | 100 | 1.77 | 1.33 | 4.49 |
-| 20 | 200 | 830.2 | 200 | 2.57 | 1.43 | 12.72 |
+| 2 | 20 | 57.3 | 20 | 9.01 | 9.18 | 11.44 |
+| 5 | 50 | 133.9 | 50 | 10.35 | 10.3 | 14.85 |
+| 10 | 100 | 271.9 | 100 | 12.41 | 10.74 | 24.27 |
+| 20 | 200 | 376.7 | 200 | 27.55 | 26.44 | 41.44 |
 
 ## 4. Group chat fan-out vs one-to-one (time until last member has it)
 | mode | receivers | n | avg | median | p95 |
 |---|---|---|---|---|---|
-| one-to-one | 1 | 50 | 1.02 | 0.88 | 1.38 |
-| group | 2 | 50 | 0.91 | 0.86 | 1.19 |
-| group | 4 | 50 | 1.34 | 0.92 | 2.14 |
-| group | 9 | 50 | 1.33 | 1.17 | 1.91 |
+| one-to-one | 1 | 50 | 8.29 | 7.54 | 11.23 |
+| group | 2 | 50 | 9.61 | 8.54 | 12.57 |
+| group | 4 | 50 | 14.38 | 11.56 | 28.76 |
+| group | 9 | 50 | 10.27 | 9.82 | 13.37 |
 
