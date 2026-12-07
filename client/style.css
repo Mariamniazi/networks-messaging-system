@@ -1,0 +1,65 @@
+/* Phone-first layout (Member 4). Looks are not graded; usability is. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f3f5; color: #1c1e21; }
+button { font: inherit; padding: .55em 1em; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+button.secondary { background: #e4e6eb; color: #1c1e21; }
+button:disabled { opacity: .5; }
+input, textarea { font: inherit; padding: .6em .7em; border: 1px solid #ccd0d5; border-radius: 8px; width: 100%; }
+.hidden { display: none !important; }
+.row { display: flex; gap: .5em; }
+.row button { flex: 1; }
+.error { color: #c0392b; min-height: 1.2em; }
+.sub { color: #65676b; font-size: .85em; }
+.tag { font-size: .7em; background: #e4e6eb; border-radius: 4px; padding: 1px 6px; margin-left: 4px; text-transform: uppercase; }
+
+/* login */
+#login { display: flex; align-items: center; justify-content: center; height: 100%; padding: 1em; }
+.card { background: #fff; padding: 1.5em; border-radius: 12px; width: 100%; max-width: 360px; display: grid; gap: .75em; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.card h1 { margin: 0 0 .25em; font-size: 1.4em; }
+.proto { border: 1px solid #ccd0d5; border-radius: 8px; display: flex; gap: 1.5em; }
+.proto label { display: flex; gap: .4em; align-items: center; }
+.proto input { width: auto; }
+
+/* main layout: side by side on wide screens, one at a time on phones */
+#main { display: flex; height: 100%; }
+#sidebar { width: 300px; background: #fff; border-right: 1px solid #ddd; display: flex; flex-direction: column; }
+#chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: .5em; padding: .7em .9em; background: #fff; border-bottom: 1px solid #ddd; }
+.side-actions { display: flex; gap: .5em; padding: .6em; border-bottom: 1px solid #eee; }
+.side-actions button { flex: 1; font-size: .9em; }
+.status { font-size: .8em; padding: 2px 8px; border-radius: 10px; background: #fde2e1; color: #a32a1f; }
+.status.online { background: #dcf5e3; color: #146c2e; }
+.status.connecting, .status.reconnecting { background: #fff1cc; color: #7a5a00; }
+
+#chatList { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+#chatList li { padding: .75em .9em; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+#chatList li.active { background: #e7efff; }
+#chatList .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #bbb; margin-right: 8px; }
+#chatList .dot.on { background: #22c55e; }
+#chatList .badge { background: #2563eb; color: #fff; border-radius: 10px; font-size: .75em; padding: 0 7px; }
+.section { font-size: .75em; color: #65676b; text-transform: uppercase; padding: .8em .9em .3em; cursor: default !important; border: 0 !important; }
+
+#messages { list-style: none; margin: 0; padding: .8em; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: .4em; }
+#messages li { max-width: 80%; padding: .45em .7em; border-radius: 12px; background: #fff; align-self: flex-start; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+#messages li.mine { align-self: flex-end; background: #2563eb; color: #fff; }
+#messages .from { font-size: .75em; font-weight: 600; color: #2563eb; }
+#messages .body { white-space: pre-wrap; overflow-wrap: anywhere; }  /* show text exactly as typed */
+#messages .meta { font-size: .7em; opacity: .7; text-align: right; }
+#messages li.pending { opacity: .6; }
+
+#composer { display: flex; gap: .5em; padding: .6em; background: #fff; border-top: 1px solid #ddd; padding-bottom: max(.6em, env(safe-area-inset-bottom)); }
+#composer textarea { resize: none; max-height: 120px; }
+#chat header { justify-content: flex-start; }
+.back { display: none; background: none; color: #2563eb; font-size: 1.3em; padding: 0 .3em; }
+
+dialog { border: 0; border-radius: 12px; width: min(92vw, 360px); }
+#groupForm { display: grid; gap: .6em; }
+#groupMembers label { display: flex; gap: .5em; align-items: center; padding: .25em 0; }
+#groupMembers input { width: auto; }
+
+@media (max-width: 700px) {
+  #sidebar { width: 100%; border: 0; }
+  #main.in-chat #sidebar { display: none; }
+  #main:not(.in-chat) #chat { display: none; }
+  .back { display: inline; }
+}
