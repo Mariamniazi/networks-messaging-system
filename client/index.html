@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSEN 503 Chat</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- Web client (Member 4). Works on phones; no install, just open the URL. -->
+
+<section id="login" class="screen">
+  <form id="loginForm" class="card" autocomplete="off">
+    <h1>CSEN 503 Chat</h1>
+    <input id="username" placeholder="Username" autocapitalize="none" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <fieldset class="proto">
+      <legend>Protocol</legend>
+      <label><input type="radio" name="proto" value="json" checked> JSON</label>
+      <label><input type="radio" name="proto" value="tlmp"> TLMP</label>
+    </fieldset>
+    <div class="row">
+      <button type="submit" data-mode="LOGIN">Log in</button>
+      <button type="submit" data-mode="REGISTER" class="secondary">Register</button>
+    </div>
+    <p id="loginError" class="error"></p>
+  </form>
+</section>
+
+<section id="main" class="screen hidden">
+  <aside id="sidebar">
+    <header>
+      <div>
+        <strong id="me"></strong>
+        <span id="protoTag" class="tag"></span>
+      </div>
+      <span id="status" class="status">offline</span>
+    </header>
+    <div class="side-actions">
+      <button id="newGroupBtn">+ New group</button>
+      <button id="logoutBtn" class="secondary">Log out</button>
+    </div>
+    <ul id="chatList"></ul>
+  </aside>
+
+  <main id="chat">
+    <header>
+      <button id="backBtn" class="back">&#8592;</button>
+      <div><strong id="chatTitle">Pick a chat</strong><div id="chatSub" class="sub"></div></div>
+    </header>
+    <ol id="messages"></ol>
+    <form id="composer">
+      <textarea id="text" rows="1" placeholder="Message" disabled></textarea>
+      <button id="sendBtn" disabled>Send</button>
+    </form>
+  </main>
+</section>
+
+<dialog id="groupDialog">
+  <form method="dialog" id="groupForm">
+    <h2>New group</h2>
+    <input id="groupName" placeholder="Group name" maxlength="40">
+    <div id="groupMembers"></div>
+    <p class="sub">Pick at least 2 other people (3+ members).</p>
+    <div class="row">
+      <button value="create">Create</button>
+      <button value="cancel" class="secondary" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/static/js/protocols.js"></script>
+<script src="/static/js/connection.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
