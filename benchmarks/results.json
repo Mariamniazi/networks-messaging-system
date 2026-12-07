@@ -1,0 +1,166 @@
+{
+  "setup": {
+    "server": "http://127.0.0.1:8099",
+    "label": "same-laptop",
+    "n": 50,
+    "date": "2026-12-07 12:08 PM"
+  },
+  "latency": [
+    {
+      "label": "same-laptop",
+      "protocol": "json",
+      "size_bytes": 100,
+      "clients": 2,
+      "n": 50,
+      "avg": 1.28,
+      "median": 1.25,
+      "p95": 2.16
+    }
+  ],
+  "protocols": [
+    {
+      "protocol": "json",
+      "body": "20 chars plain",
+      "wire_bytes_per_msg": 92.0,
+      "n": 50,
+      "avg": 1.09,
+      "median": 1.09,
+      "p95": 1.22
+    },
+    {
+      "protocol": "tlmp",
+      "body": "20 chars plain",
+      "wire_bytes_per_msg": 87.6,
+      "n": 50,
+      "avg": 1.02,
+      "median": 0.99,
+      "p95": 1.2
+    },
+    {
+      "protocol": "json",
+      "body": "1000 chars plain",
+      "wire_bytes_per_msg": 1094.0,
+      "n": 50,
+      "avg": 1.13,
+      "median": 1.1,
+      "p95": 1.54
+    },
+    {
+      "protocol": "tlmp",
+      "body": "1000 chars plain",
+      "wire_bytes_per_msg": 1091.0,
+      "n": 50,
+      "avg": 0.97,
+      "median": 0.92,
+      "p95": 1.22
+    },
+    {
+      "protocol": "json",
+      "body": "10000 chars plain",
+      "wire_bytes_per_msg": 10095.0,
+      "n": 50,
+      "avg": 0.96,
+      "median": 1.0,
+      "p95": 1.19
+    },
+    {
+      "protocol": "tlmp",
+      "body": "10000 chars plain",
+      "wire_bytes_per_msg": 10093.0,
+      "n": 50,
+      "avg": 1.07,
+      "median": 0.98,
+      "p95": 1.16
+    },
+    {
+      "protocol": "json",
+      "body": "1000 chars special",
+      "wire_bytes_per_msg": 1552.9,
+      "n": 50,
+      "avg": 0.94,
+      "median": 0.93,
+      "p95": 1.1
+    },
+    {
+      "protocol": "tlmp",
+      "body": "1000 chars special",
+      "wire_bytes_per_msg": 1369.0,
+      "n": 50,
+      "avg": 0.91,
+      "median": 0.84,
+      "p95": 1.13
+    }
+  ],
+  "scalability": [
+    {
+      "clients": 2,
+      "messages": 20,
+      "throughput_msg_s": 91.4,
+      "n": 20,
+      "avg": 0.91,
+      "median": 0.96,
+      "p95": 1.5
+    },
+    {
+      "clients": 5,
+      "messages": 50,
+      "throughput_msg_s": 217.5,
+      "n": 50,
+      "avg": 1.78,
+      "median": 1.67,
+      "p95": 2.92
+    },
+    {
+      "clients": 10,
+      "messages": 100,
+      "throughput_msg_s": 433.7,
+      "n": 100,
+      "avg": 1.77,
+      "median": 1.33,
+      "p95": 4.49
+    },
+    {
+      "clients": 20,
+      "messages": 200,
+      "throughput_msg_s": 830.2,
+      "n": 200,
+      "avg": 2.57,
+      "median": 1.43,
+      "p95": 12.72
+    }
+  ],
+  "group": [
+    {
+      "mode": "one-to-one",
+      "receivers": 1,
+      "n": 50,
+      "avg": 1.02,
+      "median": 0.88,
+      "p95": 1.38
+    },
+    {
+      "mode": "group",
+      "receivers": 2,
+      "n": 50,
+      "avg": 0.91,
+      "median": 0.86,
+      "p95": 1.19
+    },
+    {
+      "mode": "group",
+      "receivers": 4,
+      "n": 50,
+      "avg": 1.34,
+      "median": 0.92,
+      "p95": 2.14
+    },
+    {
+      "mode": "group",
+      "receivers": 9,
+      "n": 50,
+      "avg": 1.33,
+      "median": 1.17,
+      "p95": 1.91
+    }
+  ]
+}
