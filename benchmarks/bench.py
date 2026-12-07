@@ -121,7 +121,7 @@ async def one_to_one(url, proto, n, size, tag, special=False):
 
 
 async def bench_latency(url, n, label):
-    s, _ = await one_to_one(url, "json", n, 100, f"lat{label}")
+    s, _ = await one_to_one(url, "json", n, 100, "lat")
     return {"label": label, "protocol": "json", "size_bytes": 100, "clients": 2, **s}
 
 
