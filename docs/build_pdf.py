@@ -59,9 +59,9 @@ def build():
     s = []
     add = s.append
 
-    add(Paragraph("CSEN 503 Real-Time Messaging System — Design Document (Team __)", title))
-    add(Paragraph("Members: ____ (server core) · ____ (protocols) · ____ (storage + groups) · "
-                  "____ (web client + docs). Python 3 + aiohttp server, phone web client.", body))
+    add(Paragraph("CSEN 503 Real-Time Messaging System — Design Document (Team 1)", title))
+    add(Paragraph("Members: Mariam Niazi (server core) · Maryam tamemy (protocols) · Salma helaly (storage + groups) · "
+                  "Habiba Essam (web client + docs). Python 3 + aiohttp server, phone web client.", body))
 
     add(Paragraph("1. Architecture and layer decisions", h1))
     add(bullets([
