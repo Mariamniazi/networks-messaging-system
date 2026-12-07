@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server metrics</title>
+<style>
+  /* Live server metrics (Member 1). Updates every second over a WebSocket - no reload. */
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 0; padding: 1.2em; background: #0f172a; color: #e2e8f0; }
+  h1 { margin: 0 0 .2em; font-size: 1.3em; }
+  .sub { color: #94a3b8; font-size: .85em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8em; margin: 1em 0; }
+  .tile { background: #1e293b; border-radius: 10px; padding: .8em 1em; }
+  .tile .label { color: #94a3b8; font-size: .8em; }
+  .tile .value { font-size: 1.8em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .flash { animation: flash .6s; }
+  @keyframes flash { from { color: #facc15; } to { color: inherit; } }
+  .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 1em; }
+  table { width: 100%; border-collapse: collapse; font-size: .9em; }
+  td, th { text-align: left; padding: .35em .5em; border-bottom: 1px solid #334155; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: .85em; color: #cbd5e1; }
+  #qr { background: #fff; padding: 8px; border-radius: 8px; width: 160px; }
+  .state { float: right; font-size: .8em; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<span id="state" class="state">connecting…</span>
+<h1>Server metrics</h1>
+<div class="sub">Join the chat at <b id="url"></b></div>
+
+<div class="grid">
+  <div class="tile"><div class="label">Active connections</div><div class="value" id="active_connections">–</div></div>
+  <div class="tile"><div class="label">Messages / s (last 1 s)</div><div class="value" id="msgs_per_sec_1s">–</div></div>
+  <div class="tile"><div class="label">Messages / s (10 s avg)</div><div class="value" id="msgs_per_sec_10s">–</div></div>
+  <div class="tile"><div class="label">Bytes in / s</div><div class="value" id="bytes_in_per_sec">–</div></div>
+  <div class="tile"><div class="label">Bytes out / s</div><div class="value" id="bytes_out_per_sec">–</div></div>
+  <div class="tile"><div class="label">Avg latency (RTT ms)</div><div class="value" id="avg_rtt_ms">–</div></div>
+  <div class="tile"><div class="label">Avg processing (ms)</div><div class="value" id="avg_processing_ms">–</div></div>
+  <div class="tile"><div class="label">Total messages</div><div class="value" id="total_messages">–</div></div>
+  <div class="tile"><div class="label">Duplicates dropped</div><div class="value" id="duplicates_dropped">–</div></div>
+</div>
+
+<div class="cols">
+  <div>
+    <h3>Connections</h3>
+    <table><thead><tr><th>User</th><th>Address</th><th>Protocol</th><th>RTT ms</th></tr></thead>
+      <tbody id="conns"></tbody></table>
+    <h3>Recent events</h3>
+    <ul id="events"></ul>
+  </div>
+  <div>
+    <h3>Scan to join</h3>
+    <img id="qr" src="/qr.svg" alt="QR code">
+    <p class="sub">Uptime <span id="uptime">0</span> s · messages by protocol: <span id="byproto"></span></p>
+  </div>
+</div>
+
+<script>
+const fields = ["active_connections", "msgs_per_sec_1s", "msgs_per_sec_10s", "bytes_in_per_sec",
+  "bytes_out_per_sec", "avg_rtt_ms", "avg_processing_ms", "total_messages", "duplicates_dropped"];
+const td = (t) => { const c = document.createElement("td"); c.textContent = t ?? "–"; return c; };
+
+function connect() {
+  const ws = new WebSocket(`ws://${location.host}/metrics-ws`);
+  ws.onopen = () => document.getElementById("state").textContent = "● live";
+  ws.onclose = () => { document.getElementById("state").textContent = "reconnecting…"; setTimeout(connect, 1000); };
+  ws.onmessage = (e) => {
+    const s = JSON.parse(e.data);
+    for (const f of fields) {
+      const el = document.getElementById(f);
+      const v = String(s[f] ?? "–");
+      if (el.textContent !== v) { el.textContent = v; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+    }
+    document.getElementById("url").textContent = s.url;
+    document.getElementById("uptime").textContent = s.uptime_s;
+    document.getElementById("byproto").textContent = JSON.stringify(s.by_protocol);
+    const tb = document.getElementById("conns"); tb.innerHTML = "";
+    for (const c of s.connections) { const tr = document.createElement("tr"); tr.append(td(c.user), td(c.peer), td(c.protocol), td(c.rtt_ms)); tb.append(tr); }
+    const ul = document.getElementById("events"); ul.innerHTML = "";
+    for (const ev of s.events) { const li = document.createElement("li"); li.textContent = ev; ul.append(li); }
+  };
+}
+connect();
+</script>
+</body>
+</html>
